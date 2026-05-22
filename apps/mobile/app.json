@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "HOSTIFY",
+    "slug": "hostify",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "hostify",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0A0A0B",
+    "splash": {
+      "backgroundColor": "#0A0A0B",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.hostify.ios",
+      "infoPlist": {
+        "NSCameraUsageDescription": "HOSTIFY uses your camera to scan ingredients and analyze plating.",
+        "NSPhotoLibraryUsageDescription": "HOSTIFY accesses your photos to analyze plating and scan ingredients."
+      }
+    },
+    "android": {
+      "adaptiveIcon": { "backgroundColor": "#0A0A0B" },
+      "package": "app.hostify.android",
+      "permissions": ["CAMERA", "READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-camera",
+      "expo-image-picker",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#D4AF37"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

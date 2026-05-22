@@ -1,0 +1,40 @@
+{
+  "name": "hostify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HOSTIFY — AI-Powered Luxury Home Entertaining OS",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "backend/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start": "turbo run start",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check",
+    "dev:web": "turbo run dev --filter=@hostify/web",
+    "dev:mobile": "turbo run dev --filter=@hostify/mobile",
+    "dev:backend": "turbo run dev --filter=@hostify/backend",
+    "build:web": "turbo run build --filter=@hostify/web",
+    "build:backend": "turbo run build --filter=@hostify/backend"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "prettier": "^3.2.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0"
+  },
+  "overrides": {
+    "lru-cache": "^10.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@10.5.0",
+  "dependencies": {
+    "web-streams-polyfill": "^4.0.0"
+  }
+}

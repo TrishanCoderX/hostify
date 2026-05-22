@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ──────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Surfaces */
+  --bg:         #FAFAF8;
+  --bg-alt:     #F5F3EF;
+  --surface:    #FFFFFF;
+  --surface-2:  #F0EDE8;
+
+  /* Borders */
+  --border:     #E8E5DF;
+  --border-strong: #D4CFC9;
+
+  /* Text */
+  --text-primary:   #1C1917;
+  --text-secondary: #6B6560;
+  --text-muted:     #A39C96;
+
+  /* Brand — Forest Green */
+  --green:        #2D5016;
+  --green-hover:  #3A6B1E;
+  --green-light:  #E8F0E0;
+  --green-mid:    #4A7C2F;
+  --green-muted:  #D1E4C0;
+
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Inter', system-ui, sans-serif;
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ─── Typography helpers ─────────────────────────────────────────────────── */
+.font-serif   { font-family: var(--font-serif); }
+.font-sans    { font-family: var(--font-sans); }
+
+.text-green-gradient {
+  background: linear-gradient(135deg, #2D5016 0%, #4A7C2F 60%, #2D5016 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-stone-gradient {
+  background: linear-gradient(135deg, #1C1917 0%, #6B6560 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Card / surface helpers ─────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 16px rgba(28, 25, 23, 0.06);
+}
+
+.card-hover {
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.card-hover:hover {
+  box-shadow: 0 8px 40px rgba(28, 25, 23, 0.10);
+  border-color: var(--green-muted);
+  transform: translateY(-2px);
+}
+
+.surface-2 {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+
+/* ─── Button helpers ─────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary:hover {
+  background: var(--green-hover);
+  box-shadow: 0 4px 20px rgba(45, 80, 22, 0.25);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--green);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem;
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1.5px solid var(--green);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn-outline:hover {
+  background: var(--green-light);
+}
+
+/* ─── Section dividers ───────────────────────────────────────────────────── */
+.divider {
+  width: 48px;
+  height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-alt); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--green-mid); }
+
+/* ─── Selection ──────────────────────────────────────────────────────────── */
+::selection { background: var(--green-muted); color: var(--green); }
+
+/* ─── Skeleton ───────────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-alt) 25%, var(--border) 50%, var(--bg-alt) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+@keyframes skeleton-loading {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── Shimmer text ───────────────────────────────────────────────────────── */
+.shimmer-text {
+  background: linear-gradient(90deg, #2D5016 0%, #4A7C2F 40%, #6EA04A 60%, #2D5016 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* ─── Utilities ──────────────────────────────────────────────────────────── */
+@layer utilities {
+  .perspective-1000  { perspective: 1000px; }
+  .transform-3d      { transform-style: preserve-3d; }
+  .backface-hidden   { backface-visibility: hidden; }
+  .no-select         { user-select: none; -webkit-user-select: none; }
+}
